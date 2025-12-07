@@ -1,97 +1,350 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# BunnyHub - Application de Gestion d'Élevage Cunicole
 
-# Getting Started
+## 🐰 Description
+BunnyHub est une application mobile React Native pour gérer votre élevage de lapins. Elle permet de suivre vos lapins, gérer la reproduction, planifier des tâches et bien plus encore.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## 📱 Installation et Test sur Votre Téléphone Android
 
-## Step 1: Start Metro
+### Prérequis
+1. **Téléphone Android** avec mode développeur activé
+2. **Câble USB** pour connecter le téléphone à l'ordinateur
+3. **Java JDK** (installé avec Android Studio)
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+### Étape 1 : Activer le Mode Développeur sur Android
+1. Sur votre téléphone, allez dans **Paramètres**
+2. Descendez jusqu'à **À propos du téléphone**
+3. Tapez **7 fois** sur "Numéro de build"
+4. Retournez dans **Paramètres** → **Options pour les développeurs**
+5. Activez **Débogage USB**
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+### Étape 2 : Connecter Votre Téléphone
+1. Branchez votre téléphone à l'ordinateur avec le câble USB
+2. Sur le téléphone, acceptez "Autoriser le débogage USB"
+3. Sélectionnez "Toujours autoriser depuis cet ordinateur"
 
-```sh
-# Using npm
+### Étape 3 : Lancer l'Application
+
+Ouvrez PowerShell dans le dossier du projet et exécutez :
+
+```powershell
+cd c:\Users\GUFO\bunnyapp\BunnyHub
+npx react-native run-android
+```
+
+**L'application va :**
+- Se compiler (cela peut prendre 5-10 minutes la première fois)
+- S'installer automatiquement sur votre téléphone
+- Se lancer automatiquement
+
+### Étape 4 : Développement en Direct
+
+Une fois l'app lancée, pour voir vos modifications en temps réel :
+
+```powershell
+cd c:\Users\GUFO\bunnyapp\BunnyHub
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
+Puis sur votre téléphone, secouez l'appareil pour ouvrir le menu développeur.
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## 🎯 Fonctionnalités Actuelles
 
-### Android
+### ✅ Fonctionnalités Implémentées
+- **Dashboard** : Vue d'ensemble de l'élevage avec statistiques
+- **Liste des Lapins** : Voir tous vos lapins avec filtres (sexe, statut)
+- **Ajout de Lapin** : Formulaire complet pour enregistrer un nouveau lapin
+- **Base de données locale** : Toutes les données sont stockées localement (hors ligne)
+- **Données de démonstration** : 5 lapins et 3 tâches pré-créés au premier lancement
 
-```sh
-# Using npm
-npm run android
+### 🚧 Fonctionnalités à Venir
+- Détail d'un lapin avec historique complet
+- Modification et suppression de lapins
+- Gestion des accouplements et gestations
+- Suivi des portées
+- Gestion des tâches et rappels
+- Notifications
+- Synchronisation cloud (Supabase)
+- Export des données
 
-# OR using Yarn
-yarn android
+## 📂 Structure du Projet
+
+```
+BunnyHub/
+├── src/
+│   ├── components/      # Composants réutilisables (Card, Badge, etc.)
+│   ├── database/        # Configuration WatermelonDB
+│   │   ├── models/      # Modèles de données
+│   │   └── schemas/     # Schémas de base de données
+│   ├── navigation/      # Configuration de la navigation
+│   ├── screens/         # Écrans de l'application
+│   ├── theme/           # Couleurs, typographie, styles
+│   └── utils/           # Fonctions utilitaires
+├── android/             # Code natif Android
+└── App.tsx              # Point d'entrée de l'application
 ```
 
-### iOS
+## 🛠️ Technologies Utilisées
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+- **React Native** : Framework mobile cross-platform
+- **WatermelonDB** : Base de données locale performante
+- **React Navigation** : Navigation entre écrans
+- **React Native Vector Icons** : Icônes Material Design
+- **React Native Paper** : Composants UI Material Design
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+## 🐛 Dépannage
 
-```sh
-bundle install
+### Le téléphone n'est pas détecté
+```powershell
+# Vérifier que le téléphone est connecté
+adb devices
 ```
 
-Then, and every time you update your native dependencies, run:
+Si rien n'apparaît :
+1. Débranchez et rebranchez le câble USB
+2. Vérifiez que le débogage USB est activé
+3. Changez le mode USB en "Transfert de fichiers" sur le téléphone
 
-```sh
-bundle exec pod install
+### L'application ne se lance pas
+```powershell
+# Nettoyer le cache
+cd android
+./gradlew clean
+cd ..
+npm start -- --reset-cache
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
+### Erreur de compilation
+```powershell
+# Réinstaller les dépendances
+rm -rf node_modules
+npm install --legacy-peer-deps
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## 📝 Prochaines Étapes de Développement
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+### Phase 1 : MVP (Minimum Viable Product) - ✅ TERMINÉE
 
-## Step 3: Modify your app
+1. ✅ Écran Dashboard avec statistiques
+2. ✅ Liste des lapins avec filtres
+3. ✅ Formulaire d'ajout de lapin
+4. ✅ Base de données WatermelonDB (5 tables)
+5. ✅ Données de démonstration
+6. ✅ Navigation complète
+7. ✅ Documentation complète (~4500 lignes)
+8. ✅ Scripts de monitoring (6 scripts PowerShell)
 
-Now that you have successfully run the app, let's make changes!
+**Date de livraison :** 6 décembre 2025  
+**Statut :** Application fonctionnelle testée sur device R5CT31S8XAP
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+---
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+### Phase 2 : Gestion Complète des Lapins - 🔄 EN COURS
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+**Objectif :** CRUD complet pour la gestion des lapins
 
-## Congratulations! :tada:
+#### Fonctionnalités à Développer
 
-You've successfully run and modified your React Native App. :partying_face:
+1. **Écran de Détail d'un Lapin** (Priorité P1)
+   - Affichage de toutes les informations
+   - Photo du lapin
+   - Historique des événements
+   - Statistiques individuelles
+   - **Durée estimée :** 2 heures
 
-### Now what?
+2. **Modification d'un Lapin** (Priorité P1)
+   - Formulaire de modification pré-rempli
+   - Validation des données
+   - Sauvegarde des modifications
+   - **Durée estimée :** 1 heure
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+3. **Suppression d'un Lapin** (Priorité P1)
+   - Dialogue de confirmation
+   - Suppression en cascade (accouplements, portées)
+   - Message de confirmation
+   - **Durée estimée :** 1 heure
 
-# Troubleshooting
+4. **Gestion des Photos** (Priorité P2)
+   - Prendre une photo avec la caméra
+   - Sélectionner depuis la galerie
+   - Rogner et redimensionner
+   - Stockage local
+   - **Durée estimée :** 2 heures
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+**Durée totale estimée :** 6 heures  
+**Livraison prévue :** À définir
 
-# Learn More
+---
 
-To learn more about React Native, take a look at the following resources:
+### Phase 3 : Module de Reproduction (Priorité P1)
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+**Objectif :** Gérer les accouplements et les portées
+
+#### Fonctionnalités à Développer
+
+1. **Écran des Accouplements**
+   - Liste de tous les accouplements
+   - Formulaire d'enregistrement
+   - Sélection du père et de la mère
+   - Date d'accouplement
+   - **Durée estimée :** 2 heures
+
+2. **Calendrier de Gestation**
+   - Calcul automatique de la date de mise bas (31 jours)
+   - Alertes 3 jours avant
+   - Préparation de la cage à onglet
+   - **Durée estimée :** 2 heures
+
+3. **Enregistrement des Portées**
+   - Nombre de lapereaux nés
+   - Nombre vivants/morts
+   - Poids de naissance
+   - Suivi du sevrage (28-35 jours)
+   - **Durée estimée :** 2 heures
+
+4. **Statistiques de Reproduction**
+   - Taux de fertilité par lapin
+   - Nombre moyen de lapereaux par portée
+   - Taux de survie
+   - Graphiques
+   - **Durée estimée :** 2 heures
+
+**Durée totale estimée :** 8 heures  
+**Livraison prévue :** À définir
+
+---
+
+### Phase 4 : Module de Tâches et Rappels (Priorité P1)
+
+**Objectif :** Planifier et suivre les tâches quotidiennes
+
+#### Fonctionnalités à Développer
+
+1. **Écran des Tâches**
+   - Liste de toutes les tâches
+   - Filtres (à faire, complété, en retard)
+   - Tri par date/priorité
+   - **Durée estimée :** 1 heure
+
+2. **Ajout/Modification de Tâches**
+   - Titre et description
+   - Date d'échéance
+   - Priorité (haute, moyenne, basse)
+   - Association à un lapin (optionnel)
+   - **Durée estimée :** 2 heures
+
+3. **Marquer comme Complété**
+   - Checkbox rapide
+   - Date de complétion automatique
+   - Historique des tâches complétées
+   - **Durée estimée :** 1 heure
+
+4. **Tâches Récurrentes** (Priorité P3)
+   - Nettoyage hebdomadaire
+   - Vaccination annuelle
+   - Pesée mensuelle
+   - **Durée estimée :** 2 heures
+
+**Durée totale estimée :** 6 heures  
+**Livraison prévue :** À définir
+
+---
+
+### Phase 5 : Fonctionnalités Avancées (Priorité P2-P3)
+
+**Objectif :** Améliorer l'expérience utilisateur
+
+#### Fonctionnalités à Développer
+
+1. **Notifications Locales** (Priorité P2)
+   - Rappels de tâches
+   - Alertes de gestation
+   - Notifications de sevrage
+   - **Durée estimée :** 3 heures
+
+2. **Graphiques et Statistiques** (Priorité P2)
+   - Évolution du cheptel
+   - Statistiques de reproduction
+   - Analyse de santé
+   - **Durée estimée :** 4 heures
+
+3. **Export des Données** (Priorité P2)
+   - Export CSV
+   - Export PDF avec rapport complet
+   - Partage par email
+   - **Durée estimée :** 3 heures
+
+4. **Backup et Restauration** (Priorité P2)
+   - Backup automatique local
+   - Export/Import de la base de données
+   - **Durée estimée :** 2 heures
+
+5. **Synchronisation Cloud** (Priorité P3)
+   - Intégration Supabase
+   - Sync multi-appareils
+   - Backup cloud
+   - **Durée estimée :** 8 heures
+
+**Durée totale estimée :** 20 heures  
+**Livraison prévue :** À définir
+
+---
+
+### 📊 Avancement Global du Projet
+
+```
+Phase 1 (MVP)           ████████████████████ 100% ✅
+Phase 2 (CRUD Lapins)   ░░░░░░░░░░░░░░░░░░░░   0% 🔄
+Phase 3 (Reproduction)  ░░░░░░░░░░░░░░░░░░░░   0% ⏳
+Phase 4 (Tâches)        ░░░░░░░░░░░░░░░░░░░░   0% ⏳
+Phase 5 (Avancé)        ░░░░░░░░░░░░░░░░░░░░   0% ⏳
+
+TOTAL:                  ████░░░░░░░░░░░░░░░░  20%
+```
+
+**Heures investies :** 11h (Phase 1)  
+**Heures restantes estimées :** 40h (Phases 2-5)  
+**Heures totales prévues :** 51h
+
+---
+
+## 🚀 Démarrage Rapide
+
+### Pour Utiliser l'Application
+
+```powershell
+cd c:\Users\GUFO\bunnyapp\BunnyHub
+.\start.ps1
+```
+
+**Menu interactif avec 7 options :**
+1. 🚀 Lancer l'application
+2. 📊 Surveiller les logs
+3. 🔴 Voir uniquement les erreurs
+4. 💾 Exporter les logs
+5. 🎛️ Menu complet (monitoring)
+6. 📚 Ouvrir la documentation
+7. ❌ Quitter
+
+### Pour Surveiller les Logs
+
+```powershell
+cd c:\Users\GUFO\bunnyapp\BunnyHub
+.\watch-logs.ps1
+```
+
+### Documentation Complète
+
+Consultez **DOCS/GUIDE-LOGS-RAPIDE.md** pour maîtriser le monitoring et le débogage.
+
+---
+
+## 📞 Support
+
+Pour toute question ou problème :
+- Vérifiez la section Dépannage ci-dessus
+- Consultez les logs dans la console PowerShell
+- Regardez les messages d'erreur sur le téléphone
+
+## 📄 Licence
+
+Projet BunnyHub - © 2024
