@@ -7,6 +7,7 @@ import { colors } from '../theme';
 import DashboardScreen from '../screens/DashboardScreen';
 import RabbitsListScreen from '../screens/RabbitsListScreen';
 import MatingsScreen from '../screens/MatingsScreen';
+// Les écrans peuvent être en .tsx ou .js
 import TasksScreen from '../screens/TasksScreen';
 import MoreScreen from '../screens/MoreScreen';
 

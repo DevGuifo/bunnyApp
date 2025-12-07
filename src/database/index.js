@@ -7,6 +7,7 @@ import Mating from './models/Mating';
 import Litter from './models/Litter';
 import Task from './models/Task';
 import Event from './models/Event';
+import Goal from './models/Goal';
 
 const adapter = new SQLiteAdapter({
   schema,
@@ -24,5 +25,6 @@ export const database = new Database({
     Litter,
     Task,
     Event,
+    Goal,
   ],
 });

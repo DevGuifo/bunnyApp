@@ -2,7 +2,7 @@ import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { colors, borderRadius, shadows } from '../theme';
 
-export const Card = ({ children, style }) => {
+export const Card = ({ children, style = {} }) => {
   return (
     <View style={[styles.card, style]}>
       {children}

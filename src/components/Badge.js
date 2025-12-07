@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { colors, borderRadius, spacing, typography } from '../theme';
 
-export const Badge = ({ label, type = 'default', style }) => {
+export const Badge = ({ label, type = 'default', style, color }) => {
   const getBadgeColor = () => {
     switch (type) {
       case 'active':
@@ -25,7 +25,7 @@ export const Badge = ({ label, type = 'default', style }) => {
   };
 
   return (
-    <View style={[styles.badge, { backgroundColor: getBadgeColor() }, style]}>
+    <View style={[styles.badge, { backgroundColor: color || getBadgeColor() }, style]}>
       <Text style={styles.text}>{label}</Text>
     </View>
   );

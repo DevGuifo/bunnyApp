@@ -1,9 +1,17 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { TabNavigator } from './TabNavigator';
+// Import TabNavigator - peut être .tsx ou .js
+let TabNavigator;
+try {
+  TabNavigator = require('./TabNavigator').TabNavigator;
+} catch {
+  TabNavigator = require('./TabNavigator.tsx').TabNavigator;
+}
 import AddRabbitScreen from '../screens/AddRabbitScreen';
 import RabbitDetailScreen from '../screens/RabbitDetailScreen';
+import GoalsScreen from '../screens/GoalsScreen';
+import AddGoalScreen from '../screens/AddGoalScreen';
 import { colors } from '../theme';
 
 const Stack = createNativeStackNavigator();
@@ -37,6 +45,22 @@ export const RootNavigator = () => {
           component={RabbitDetailScreen}
           options={{ 
             title: 'Détail du Lapin',
+            headerBackTitle: 'Retour',
+          }}
+        />
+        <Stack.Screen
+          name="Goals"
+          component={GoalsScreen}
+          options={{ 
+            title: 'Objectifs',
+            headerBackTitle: 'Retour',
+          }}
+        />
+        <Stack.Screen
+          name="AddGoal"
+          component={AddGoalScreen}
+          options={{ 
+            title: 'Nouvel Objectif',
             headerBackTitle: 'Retour',
           }}
         />
